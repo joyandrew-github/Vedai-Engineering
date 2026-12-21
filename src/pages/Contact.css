@@ -1,0 +1,388 @@
+/* Vedai Engineering Works — Contact Page (Industrial Gold & Charcoal Theme) */
+
+.contact-section {
+  padding-top: clamp(6.5rem, 11vw, 8.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  background-color: #0C1017;
+}
+
+.contact-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .contact-container {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-container {
+    padding: 0 2rem;
+  }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* ---------- LEFT ---------- */
+.contact-icon-badge {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #263040;
+  border-radius: 10px;
+  background: #151B26;
+  margin-bottom: 1.5rem;
+}
+
+.contact-icon-badge svg {
+  width: 22px;
+  height: 22px;
+  color: #E5A93B;
+}
+
+.contact-icon-badge::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  background: #E5A93B;
+  box-shadow: 0 0 10px 1px rgba(229, 169, 59, 0.65);
+}
+
+.contact-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F8FAFC;
+  margin-bottom: 1rem;
+}
+
+.contact-body {
+  color: #A8B2C1;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 48ch;
+  margin-bottom: 1.5rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.contact-links a,
+.contact-links span {
+  color: #F8FAFC;
+  transition: color 0.2s ease;
+}
+
+.contact-links a:hover {
+  color: #E5A93B;
+}
+
+.contact-dot {
+  color: #263040 !important;
+  user-select: none;
+}
+
+/* ---------- GOOGLE MAPS CARD ---------- */
+.contact-map-card {
+  position: relative;
+  border: 1px solid #263040;
+  border-radius: 12px;
+  background: #121822;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.contact-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #263040;
+  background: #151B26;
+}
+
+.contact-map-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.contact-marker-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E5A93B;
+  box-shadow: 0 0 10px 2px rgba(229, 169, 59, 0.75);
+  flex-shrink: 0;
+}
+
+.contact-marker-dot::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 169, 59, 0.6);
+  animation: contact-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes contact-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.contact-map-iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+}
+
+.contact-map-footer {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #263040;
+  font-size: 0.82rem;
+  color: #A8B2C1;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* ---------- RIGHT: FORM CARD ---------- */
+.contact-form-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #263040;
+  border-radius: 12px;
+  padding: clamp(1.4rem, 3.5vw, 2.5rem);
+  background: #121822;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.4);
+}
+
+.contact-form-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#263040 1px, transparent 1px),
+    linear-gradient(90deg, #263040 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, black 0%, transparent 65%);
+  mask-image: radial-gradient(ellipse at 100% 0%, black 0%, transparent 65%);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.contact-form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.contact-field input,
+.contact-field textarea,
+.contact-select-wrap select {
+  width: 100%;
+  background: #0C1017;
+  border: 1px solid #263040;
+  border-radius: 8px;
+  padding: 0.8rem 0.95rem;
+  color: #F8FAFC;
+  font-size: 0.92rem;
+  font-family: inherit;
+  transition: border-color 0.25s ease;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: rgba(168, 178, 193, 0.55);
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus,
+.contact-select-wrap select:focus {
+  outline: none;
+  border-color: #E5A93B;
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 115px;
+}
+
+.contact-select-wrap {
+  position: relative;
+}
+
+.contact-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+}
+
+.contact-select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #A8B2C1;
+  border-bottom: 2px solid #A8B2C1;
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.contact-select-wrap select option {
+  background: #0C1017;
+  color: #F8FAFC;
+}
+
+/* ---------- Submit: rotating gold shine traces the border ---------- */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.contact-submit-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 9px;
+  padding: 1.5px;
+  overflow: hidden;
+}
+
+.contact-submit-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 65%,
+    #E5A93B 78%,
+    rgba(255, 244, 214, 0.95) 82%,
+    #E5A93B 86%,
+    transparent 94%,
+    transparent 100%
+  );
+  animation: contact-shine-rotate 3.2s linear infinite;
+}
+
+@keyframes contact-shine-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-submit {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.65rem;
+  border-radius: 7.5px;
+  background: #0C1017;
+  color: #F8FAFC;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-submit:hover:not(:disabled) {
+  background: #151B26;
+  color: #E5A93B;
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-error {
+  color: #f87171;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-submit-wrap {
+    width: 100%;
+  }
+
+  .contact-submit {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-marker-dot::before {
+    animation: none !important;
+  }
+  .contact-submit-wrap::before {
+    animation: none !important;
+    background: #E5A93B;
+  }
+}

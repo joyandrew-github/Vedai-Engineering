@@ -1,20 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import emailjs from '@emailjs/browser'
 import {
-  Phone,
   Mail,
-  MapPin,
   MessageCircle,
   Send,
   AlertCircle,
   CheckCircle2,
   ExternalLink,
+  MapPin,
 } from 'lucide-react'
 import { BUSINESS_INFO } from '../data/business'
 import { SERVICES } from '../data/services'
 import { useLanguage } from '../context/useLanguage'
 import { usePageMeta } from '../utils/usePageMeta'
+import './Contact.css'
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
@@ -26,6 +32,7 @@ const isEmailJsConfigured = Boolean(
 
 export default function Contact() {
   const { t } = useLanguage()
+  const rootRef = useRef(null)
 
   usePageMeta({
     title: 'Contact Us | Vedai Engineering Works — Vedaraniam',
@@ -46,6 +53,40 @@ export default function Contact() {
 
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState({ type: 'idle', message: '' })
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    if (prefersReduced) return undefined
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.contact-reveal',
+        { opacity: 0, y: 22 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+        }
+      )
+
+      gsap.fromTo(
+        '.contact-field',
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.contact-form', start: 'top 88%' },
+        }
+      )
+    }, rootRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const validate = () => {
     const newErrors = {}
@@ -137,213 +178,141 @@ export default function Contact() {
   }
 
   return (
-    <>
-      {/* Clean Page Header */}
-      <section className="bg-[#080B10] border-b border-[#263040] pt-28 pb-12 sm:pt-32 sm:pb-16 bg-industrial-grid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5A93B] mb-2.5">
-              {t.contactPage.eyebrow}
-            </p>
-            <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#F8FAFC] leading-tight">
-              {t.contactPage.headingPrefix} {t.brand.name}
-            </h1>
-            <p className="text-sm sm:text-base text-[#A8B2C1] mt-3.5 leading-relaxed">
-              {t.contactPage.subtitle}
-            </p>
-          </div>
-        </div>
-      </section>
+    <div ref={rootRef}>
+      <section className="contact-section">
+        <div className="contact-container">
+          <div className="contact-grid">
+            {/* ── LEFT: Info + Google Maps ─────────────────────────── */}
+            <div>
+              <div className="contact-icon-badge contact-reveal">
+                <Mail strokeWidth={1.75} />
+              </div>
 
-      {/* Main Content */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#0C1017]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Column: Simple, Elegant Contact Card + Map */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-xl bg-[#121822] border border-[#263040] p-5 sm:p-7 space-y-6">
-                <div className="pb-4 border-b border-[#263040]">
-                  <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
-                    {t.contactPage.directDetails}
-                  </h2>
-                  <p className="text-sm text-[#A8B2C1] mt-1">
-                    {t.brand.proprietorLabel}:{' '}
-                    <span className="text-[#F8FAFC] font-medium">{BUSINESS_INFO.proprietor}</span>
-                  </p>
-                </div>
+              <h1 className="contact-title contact-reveal">
+                {t.contactPage.headingPrefix} {t.brand.name}
+              </h1>
 
-                {/* Phone Numbers */}
-                <div className="space-y-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    {t.contactPage.phoneNumbers}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5">
-                    {BUSINESS_INFO.phones.map((phone) => (
-                      <a
-                        key={phone.display}
-                        href={phone.href}
-                        className="flex items-center gap-2.5 px-3.5 py-3 rounded-lg bg-[#0C1017] border border-[#263040] hover:border-[#E5A93B] text-[#F8FAFC] transition-colors"
-                      >
-                        <Phone className="w-4 h-4 text-[#E5A93B] shrink-0" />
-                        <span className="font-medium text-sm">{phone.display}</span>
-                      </a>
-                    ))}
+              <p className="contact-body contact-reveal">{t.contactPage.subtitle}</p>
+
+              <div className="contact-links contact-reveal">
+                <a href={BUSINESS_INFO.emailHref}>{BUSINESS_INFO.email}</a>
+                <span className="contact-dot">&bull;</span>
+                <a href={BUSINESS_INFO.phones[0].href}>{BUSINESS_INFO.phones[0].display}</a>
+                <span className="contact-dot">&bull;</span>
+                <a href={BUSINESS_INFO.phones[1].href}>{BUSINESS_INFO.phones[1].display}</a>
+                <span className="contact-dot">&bull;</span>
+                <span>
+                  {t.brand.proprietorLabel}: {BUSINESS_INFO.proprietor}
+                </span>
+              </div>
+
+              {/* Google Maps Card */}
+              <div className="contact-map-card contact-reveal">
+                <div className="contact-map-header">
+                  <div className="contact-map-pin">
+                    <span className="contact-marker-dot" aria-hidden="true" />
+                    <span>
+                      {BUSINESS_INFO.address.city} - {BUSINESS_INFO.address.postalCode}
+                    </span>
                   </div>
-                </div>
-
-                {/* Email */}
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    {t.contactPage.emailLabel}
-                  </p>
-                  <a
-                    href={BUSINESS_INFO.emailHref}
-                    className="flex items-center gap-2.5 px-3.5 py-3 rounded-lg bg-[#0C1017] border border-[#263040] hover:border-[#E5A93B] text-[#F8FAFC] transition-colors break-all"
-                  >
-                    <Mail className="w-4 h-4 text-[#E5A93B] shrink-0" />
-                    <span className="text-sm">{BUSINESS_INFO.email}</span>
-                  </a>
-                </div>
-
-                {/* Address */}
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    {t.contactPage.addressLabel}
-                  </p>
-                  <div className="flex items-start gap-2.5 px-3.5 py-3 rounded-lg bg-[#0C1017] border border-[#263040] text-sm text-[#A8B2C1] leading-relaxed">
-                    <MapPin className="w-4 h-4 text-[#E5A93B] shrink-0 mt-1" />
-                    <address className="not-italic">
-                      {BUSINESS_INFO.address.line1}, {BUSINESS_INFO.address.city} -{' '}
-                      {BUSINESS_INFO.address.postalCode}, {BUSINESS_INFO.address.district},{' '}
-                      {BUSINESS_INFO.address.state}, {BUSINESS_INFO.address.country}.
-                    </address>
-                  </div>
-                </div>
-
-                {/* WhatsApp & Map Row */}
-                <div className="pt-1 flex flex-col sm:flex-row gap-3">
-                  <a
-                    href={BUSINESS_INFO.whatsapp.getUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
-                    <span>{t.contactPage.whatsappButton}</span>
-                  </a>
-
                   <a
                     href={BUSINESS_INFO.mapsQueryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#0C1017] hover:bg-[#1C2432] border border-[#263040] hover:border-[#E5A93B]/60 text-sm font-medium text-[#F8FAFC] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5A93B] hover:underline"
                   >
                     <span>{t.contactPage.openInMaps}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#E5A93B] shrink-0" />
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
-              </div>
 
-              {/* Clean Map Frame */}
-              <div className="rounded-xl overflow-hidden border border-[#263040] bg-[#121822]">
                 <iframe
                   title="Vedai Engineering Works Location — Vedaraniam"
                   src={BUSINESS_INFO.mapsEmbedUrl}
-                  className="w-full h-52 sm:h-60 border-0"
+                  className="contact-map-iframe"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
+
+                <div className="contact-map-footer">
+                  <div className="flex items-start gap-2">
+                    <MapPin className="w-4 h-4 text-[#E5A93B] shrink-0 mt-0.5" />
+                    <address className="not-italic">{BUSINESS_INFO.address.full}</address>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Clean, Airy Enquiry Form */}
-            <div className="lg:col-span-7">
-              <div className="rounded-xl bg-[#121822] border border-[#263040] p-5 sm:p-8">
-                <div className="pb-5 mb-6 border-b border-[#263040]">
-                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#F8FAFC]">
-                    {t.contactPage.formHeading}
-                  </h2>
-                  <p className="text-sm text-[#A8B2C1] mt-1">
-                    {t.contactPage.formSubtitle}
-                  </p>
+            {/* ── RIGHT: Form Card ─────────────────────────────────── */}
+            <div className="contact-form-card contact-reveal">
+              <div className="contact-form-grid" aria-hidden="true" />
+
+              {status.type === 'success' ? (
+                <div className="relative z-10 py-8 space-y-4">
+                  <div className="inline-flex items-center gap-2 text-emerald-400">
+                    <CheckCircle2 className="w-6 h-6" />
+                    <h2 className="font-heading text-2xl font-bold text-[#F8FAFC]">
+                      {t.contactPage.formHeading}
+                    </h2>
+                  </div>
+                  <p className="text-sm text-[#A8B2C1] leading-relaxed">{status.message}</p>
                 </div>
+              ) : (
+                <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                  <div className="pb-2 border-b border-[#263040]">
+                    <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#F8FAFC]">
+                      {t.contactPage.formHeading}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#A8B2C1] mt-1">
+                      {t.contactPage.formSubtitle}
+                    </p>
+                  </div>
 
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                    <div>
-                      <label
-                        htmlFor="customer-name"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
-                      >
-                        {t.contactPage.nameLabel}
-                      </label>
-                      <input
-                        id="customer-name"
-                        type="text"
-                        value={formData.name}
-                        onChange={handleChange('name')}
-                        placeholder={t.contactPage.namePlaceholder}
-                        className="w-full px-4 py-3 rounded-lg bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/45 transition-colors"
-                      />
-                      {errors.name && (
-                        <p className="text-xs text-red-400 mt-1.5">{errors.name}</p>
-                      )}
-                    </div>
+                  <div className="contact-field">
+                    <label htmlFor="customer-name">{t.contactPage.nameLabel}</label>
+                    <input
+                      id="customer-name"
+                      type="text"
+                      value={formData.name}
+                      onChange={handleChange('name')}
+                      placeholder={t.contactPage.namePlaceholder}
+                    />
+                    {errors.name && <p className="contact-error">{errors.name}</p>}
+                  </div>
 
-                    <div>
-                      <label
-                        htmlFor="phone-number"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
-                      >
-                        {t.contactPage.phoneLabel}
-                      </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="contact-field">
+                      <label htmlFor="phone-number">{t.contactPage.phoneLabel}</label>
                       <input
                         id="phone-number"
                         type="tel"
                         value={formData.phone}
                         onChange={handleChange('phone')}
                         placeholder={t.contactPage.phonePlaceholder}
-                        className="w-full px-4 py-3 rounded-lg bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/45 transition-colors"
                       />
-                      {errors.phone && (
-                        <p className="text-xs text-red-400 mt-1.5">{errors.phone}</p>
-                      )}
+                      {errors.phone && <p className="contact-error">{errors.phone}</p>}
                     </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                    <div>
-                      <label
-                        htmlFor="customer-email"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
-                      >
-                        {t.contactPage.emailFieldLabel}
-                      </label>
+                    <div className="contact-field">
+                      <label htmlFor="customer-email">{t.contactPage.emailFieldLabel}</label>
                       <input
                         id="customer-email"
                         type="email"
                         value={formData.email}
                         onChange={handleChange('email')}
                         placeholder={t.contactPage.emailPlaceholder}
-                        className="w-full px-4 py-3 rounded-lg bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/45 transition-colors"
                       />
-                      {errors.email && (
-                        <p className="text-xs text-red-400 mt-1.5">{errors.email}</p>
-                      )}
+                      {errors.email && <p className="contact-error">{errors.email}</p>}
                     </div>
+                  </div>
 
-                    <div>
-                      <label
-                        htmlFor="service-required"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
-                      >
-                        {t.contactPage.serviceLabel}
-                      </label>
+                  <div className="contact-field">
+                    <label htmlFor="service-required">{t.contactPage.serviceLabel}</label>
+                    <div className="contact-select-wrap">
                       <select
                         id="service-required"
                         value={formData.service}
                         onChange={handleChange('service')}
-                        className="w-full px-4 py-3 rounded-lg bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] transition-colors"
                       >
                         {SERVICES.map((s) => (
                           <option key={s.id} value={s.title}>
@@ -354,51 +323,33 @@ export default function Contact() {
                           {t.contactPage.otherService}
                         </option>
                       </select>
-                      {errors.service && (
-                        <p className="text-xs text-red-400 mt-1.5">{errors.service}</p>
-                      )}
                     </div>
+                    {errors.service && <p className="contact-error">{errors.service}</p>}
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="enquiry-message"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
-                    >
-                      {t.contactPage.messageLabel}
-                    </label>
+                  <div className="contact-field">
+                    <label htmlFor="enquiry-message">{t.contactPage.messageLabel}</label>
                     <textarea
                       id="enquiry-message"
-                      rows={5}
+                      rows={4}
                       value={formData.message}
                       onChange={handleChange('message')}
                       placeholder={t.contactPage.messagePlaceholder}
-                      className="w-full px-4 py-3 rounded-lg bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/45 resize-y transition-colors"
                     />
-                    {errors.message && (
-                      <p className="text-xs text-red-400 mt-1.5">{errors.message}</p>
-                    )}
+                    {errors.message && <p className="contact-error">{errors.message}</p>}
                   </div>
 
-                  {/* Status Feedback */}
-                  {status.type === 'success' && (
-                    <div className="p-4 rounded-lg bg-emerald-950/50 border border-emerald-700/60 flex items-start gap-3 text-sm text-emerald-200">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{status.message}</span>
-                    </div>
-                  )}
-
                   {(status.type === 'unconfigured' || status.type === 'error') && (
-                    <div className="p-4 rounded-lg bg-amber-950/40 border border-amber-700/60 space-y-3 text-sm text-amber-100">
-                      <div className="flex items-start gap-3">
-                        <AlertCircle className="w-5 h-5 text-[#E5A93B] shrink-0 mt-0.5" />
+                    <div className="p-3.5 rounded-lg bg-amber-950/40 border border-amber-700/60 space-y-2.5 text-xs sm:text-sm text-amber-100">
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle className="w-4 h-4 text-[#E5A93B] shrink-0 mt-0.5" />
                         <span>{status.message}</span>
                       </div>
                       <a
                         href={buildWhatsAppEnquiryUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-xs transition-colors"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-xs transition-colors"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>{t.contactPage.sendViaWhatsappButton}</span>
@@ -406,36 +357,38 @@ export default function Contact() {
                     </div>
                   )}
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                    <button
-                      type="submit"
-                      disabled={status.type === 'loading'}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#E5A93B] hover:bg-[#C88D1E] disabled:opacity-60 text-[#0C1017] font-semibold text-sm transition-colors cursor-pointer"
-                    >
-                      <Send className="w-4 h-4" />
-                      <span>
-                        {status.type === 'loading'
-                          ? t.contactPage.sendingButton
-                          : t.contactPage.submitButton}
-                      </span>
-                    </button>
+                  <div className="contact-actions">
+                    <span className="contact-submit-wrap">
+                      <button
+                        type="submit"
+                        className="contact-submit"
+                        disabled={status.type === 'loading'}
+                      >
+                        <Send className="w-4 h-4 text-[#E5A93B]" />
+                        <span>
+                          {status.type === 'loading'
+                            ? t.contactPage.sendingButton
+                            : t.contactPage.submitButton}
+                        </span>
+                      </button>
+                    </span>
 
                     <a
                       href={buildWhatsAppEnquiryUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#0C1017] hover:bg-[#1C2432] border border-[#263040] hover:border-[#E5A93B]/60 text-[#F8FAFC] font-medium text-sm transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#0C1017] hover:bg-[#151B26] border border-[#263040] hover:border-[#E5A93B]/60 text-[#F8FAFC] font-medium text-sm transition-colors"
                     >
                       <MessageCircle className="w-4 h-4 text-[#E5A93B]" />
                       <span>{t.contactPage.whatsappEnquiryButton}</span>
                     </a>
                   </div>
                 </form>
-              </div>
+              )}
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }
