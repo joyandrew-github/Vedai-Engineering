@@ -73,7 +73,14 @@ const StrokeText = ({
   const erodeId = `stroke-text-erode-${baseId}`;
   const shadowId = `stroke-text-shadow-${baseId}`;
 
-  const characters = useMemo(() => Array.from(String(text ?? '')), [text]);
+  const characters = useMemo(() => {
+    const str = String(text ?? '');
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+      return Array.from(segmenter.segment(str), s => s.segment);
+    }
+    return Array.from(str);
+  }, [text]);
 
   const dash = Math.max(fontSize * 7, 200);
   const pattern = getDashPattern(strokeStyle, dashLength, strokeWidth);

@@ -164,31 +164,43 @@ export default function Hero() {
           {/* Short Gold Accent Bar */}
           <div className="w-12 h-1 rounded-full bg-[#E5A93B] mb-6" />
 
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F8FAFC] leading-[1.08] tracking-tight mb-6">
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F8FAFC] leading-[1.12] tracking-tight mb-6">
             <span className="block mb-2">{t.hero.headingLine1}</span>
-            <StrokeText
-              key={lang}
-              text={t.hero.headingLine2}
-              className="stroke-text--left"
-              strokeColor="#E5A93B"
-              fillColor="#E5A93B"
-              strokeStyle="solid"
-              strokeWidth={1.6}
-              drawDuration={1.4}
-              fillDelay={0.15}
-              stagger={0.045}
-              ease="power2.out"
-              trigger="mount"
-              fillMode="wipe"
-              wipeFrom="left"
-              fontSize={lang === 'ta' ? 50 : 62}
-              fontWeight={700}
-              fontFamily="'Outfit', 'Noto Sans Tamil', system-ui, sans-serif"
-              letterSpacing={lang === 'ta' ? 0 : -1.5}
-              hoverRedraw
-              shadow
-              shadowColor="rgba(229, 169, 59, 0.35)"
-            />
+            {lang === 'ta' ? (
+              <motion.span
+                key="ta-heading"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className="block text-[#E5A93B] text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.2]"
+              >
+                {t.hero.headingLine2}
+              </motion.span>
+            ) : (
+              <StrokeText
+                key={lang}
+                text={t.hero.headingLine2}
+                className="stroke-text--left"
+                strokeColor="#E5A93B"
+                fillColor="#E5A93B"
+                strokeStyle="solid"
+                strokeWidth={1.6}
+                drawDuration={1.4}
+                fillDelay={0.15}
+                stagger={0.045}
+                ease="power2.out"
+                trigger="mount"
+                fillMode="wipe"
+                wipeFrom="left"
+                fontSize={62}
+                fontWeight={700}
+                fontFamily="'Outfit', system-ui, sans-serif"
+                letterSpacing={-1.5}
+                hoverRedraw
+                shadow
+                shadowColor="rgba(229, 169, 59, 0.35)"
+              />
+            )}
           </h1>
 
           <p className="text-base sm:text-lg lg:text-xl text-[#A8B2C1] leading-relaxed max-w-xl mb-9">
