@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, MessageCircle, ArrowUpRight } from 'lucide-react'
 import { BUSINESS_INFO } from '../data/business'
+import { useLanguage } from '../context/useLanguage'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
+  const { t } = useLanguage()
   const currentYear = CURRENT_YEAR
 
   return (
@@ -18,33 +20,33 @@ export default function Footer() {
           <div className="space-y-4">
             <img
               src="/images/vedai-logo-dark.png"
-              alt="Vedai Engineering Works Logo"
+              alt={t.brand.name}
               className="h-14 w-auto object-contain"
             />
             <p className="text-xs text-[#A8B2C1]">
-              Proprietor: <strong className="text-[#F8FAFC]">{BUSINESS_INFO.proprietor}</strong>
+              {t.brand.proprietorLabel}:{' '}
+              <strong className="text-[#F8FAFC]">{BUSINESS_INFO.proprietor}</strong>
             </p>
             <p className="text-sm leading-relaxed text-[#E5A93B] font-medium">
-              {BUSINESS_INFO.tagline}
+              {t.brand.tagline}
             </p>
             <p className="text-xs leading-relaxed text-[#A8B2C1]/85">
-              Lathe Works and Welding Works for Marine, General, and Automobile Engineering
-              applications.
+              {t.footer.summary}
             </p>
           </div>
 
           {/* Quick Navigation */}
           <div>
             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-[#F8FAFC] mb-4">
-              Quick Navigation
+              {t.footer.quickNav}
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: 'Home', to: '/' },
-                { label: 'About Us', to: '/about' },
-                { label: 'Services', to: '/services' },
-                { label: 'Our Work', to: '/gallery' },
-                { label: 'Contact', to: '/contact' },
+                { label: t.nav.home, to: '/' },
+                { label: t.nav.about, to: '/about' },
+                { label: t.nav.services, to: '/services' },
+                { label: t.nav.gallery, to: '/gallery' },
+                { label: t.nav.contact, to: '/contact' },
               ].map((link) => (
                 <li key={link.to}>
                   <Link
@@ -62,7 +64,7 @@ export default function Footer() {
           {/* Contact Information */}
           <div>
             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-[#F8FAFC] mb-4">
-              Contact Information
+              {t.footer.contactInfo}
             </h3>
             <ul className="space-y-3 text-sm">
               {BUSINESS_INFO.phones.map((phone) => (
@@ -93,7 +95,7 @@ export default function Footer() {
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#151B26] border border-[#263040] hover:border-[#E5A93B] text-[#F8FAFC] text-xs font-medium transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-[#E5A93B]" />
-                  <span>Chat on WhatsApp</span>
+                  <span>{t.footer.chatWhatsapp}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#A8B2C1]" />
                 </a>
               </li>
@@ -103,7 +105,7 @@ export default function Footer() {
           {/* Workshop Address */}
           <div>
             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-[#F8FAFC] mb-4">
-              Workshop Address
+              {t.footer.workshopAddress}
             </h3>
             <div className="flex items-start gap-2.5 text-sm leading-relaxed">
               <MapPin className="w-4 h-4 text-[#E5A93B] shrink-0 mt-1" />
@@ -123,7 +125,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 mt-3 text-xs font-medium text-[#E5A93B] hover:underline"
             >
-              <span>View on Google Maps</span>
+              <span>{t.footer.viewMaps}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -132,11 +134,9 @@ export default function Footer() {
         {/* Bottom Copyright Bar */}
         <div className="mt-12 pt-6 border-t border-[#263040] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A8B2C1]/80">
           <p>
-            &copy; {currentYear} {BUSINESS_INFO.name}. All rights reserved.
+            &copy; {currentYear} {t.brand.name}. {t.footer.rights}
           </p>
-          <p>
-            Vedaraniam, Nagapattinam District, Tamil Nadu
-          </p>
+          <p>{t.brand.cityRegion}</p>
         </div>
       </div>
     </footer>

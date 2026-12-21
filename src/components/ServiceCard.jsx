@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Cog, Flame, Anchor, Wrench, Car, ArrowRight } from 'lucide-react'
+import { useLanguage } from '../context/useLanguage'
 
 const ICON_MAP = {
   Cog,
@@ -10,7 +11,9 @@ const ICON_MAP = {
 }
 
 export default function ServiceCard({ service }) {
+  const { t } = useLanguage()
   const Icon = ICON_MAP[service.iconName] || Wrench
+  const localized = t.servicesPage.items[service.id] || service
 
   return (
     <article className="group bg-[#151B26] border border-[#263040] hover:border-[#E5A93B]/60 rounded-lg overflow-hidden flex flex-col transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-black/30">
@@ -24,7 +27,7 @@ export default function ServiceCard({ service }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#151B26] via-transparent to-transparent opacity-80" />
         <div className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-[#0C1017]/90 border border-[#263040] text-[11px] font-semibold uppercase tracking-wider text-[#E5A93B]">
-          {service.category}
+          {localized.category}
         </div>
       </div>
 
@@ -35,19 +38,19 @@ export default function ServiceCard({ service }) {
             <Icon className="w-5 h-5 text-[#E5A93B]" />
           </div>
           <h3 className="font-heading text-xl font-bold text-[#F8FAFC] group-hover:text-[#E5A93B] transition-colors">
-            {service.title}
+            {localized.title}
           </h3>
         </div>
 
         <p className="text-sm text-[#A8B2C1] leading-relaxed flex-1 mb-5">
-          {service.shortDescription}
+          {localized.shortDescription}
         </p>
 
         <Link
           to={`/services#${service.id}`}
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#E5A93B] hover:text-[#F8FAFC] transition-colors"
         >
-          <span>View Details</span>
+          <span>{t.servicesPage.viewDetails}</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

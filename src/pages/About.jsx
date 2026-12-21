@@ -13,30 +13,15 @@ import {
 } from 'lucide-react'
 import CTASection from '../components/CTASection'
 import { BUSINESS_INFO } from '../data/business'
+import { useLanguage } from '../context/useLanguage'
 import { usePageMeta } from '../utils/usePageMeta'
 
-const VALUES = [
-  {
-    title: 'Precision & Accuracy',
-    description:
-      'Careful measurement and disciplined machining practices to ensure reliable mechanical fitment.',
-    icon: Target,
-  },
-  {
-    title: 'Dependable Workmanship',
-    description:
-      'Practical, honest engineering work built to handle everyday operational demands.',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'Customer Respect',
-    description:
-      'Clear communication, transparent job assessment, and commitment to customer requirements.',
-    icon: Handshake,
-  },
-]
+const VALUE_ICONS = [Target, ShieldCheck, Handshake]
+const SECTOR_ICONS = { marine: Anchor, general: Wrench, auto: Car }
 
 export default function About() {
+  const { t } = useLanguage()
+
   usePageMeta({
     title: 'About Us | Vedai Engineering Works — Vedaraniam',
     description:
@@ -50,13 +35,13 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E5A93B] mb-3">
-              About Our Company
+              {t.aboutPage.eyebrow}
             </p>
             <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#F8FAFC] leading-tight">
-              About {BUSINESS_INFO.name}
+              {t.aboutPage.headingPrefix} {t.brand.name}
             </h1>
             <p className="text-base sm:text-lg text-[#A8B2C1] mt-4 leading-relaxed">
-              {BUSINESS_INFO.tagline}
+              {t.brand.tagline}
             </p>
           </div>
         </div>
@@ -73,19 +58,13 @@ export default function About() {
               className="lg:col-span-7 space-y-6"
             >
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
-                Business Overview
+                {t.aboutPage.overviewHeading}
               </h2>
               <p className="text-[#A8B2C1] text-base leading-relaxed">
-                <strong className="text-[#F8FAFC]">{BUSINESS_INFO.name}</strong> is an engineering
-                workshop based in Vedaraniam, Nagapattinam District, Tamil Nadu. Our core focus is
-                delivering dependable <strong className="text-[#F8FAFC]">Lathe Works</strong> and{' '}
-                <strong className="text-[#F8FAFC]">{'Welding Works'}</strong> tailored to practical
-                mechanical and industrial needs.
+                <strong className="text-[#F8FAFC]">{t.brand.name}</strong> {t.aboutPage.overviewP1}
               </p>
               <p className="text-[#A8B2C1] text-base leading-relaxed">
-                Operating from {BUSINESS_INFO.address.line1}, {BUSINESS_INFO.address.city}, we
-                support marine, general, and automobile engineering requirements with direct
-                personal attention to every job that enters the workshop.
+                {t.aboutPage.overviewP2}
               </p>
 
               {/* Proprietor Card */}
@@ -96,15 +75,13 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                      Proprietor
+                      {t.brand.proprietorLabel}
                     </p>
                     <h3 className="font-heading text-xl font-bold text-[#F8FAFC] mt-0.5">
                       {BUSINESS_INFO.proprietor}
                     </h3>
                     <p className="text-sm text-[#A8B2C1] mt-2 leading-relaxed">
-                      Leading {BUSINESS_INFO.name} with a hands-on commitment to reliable
-                      workmanship, straightforward service, and careful attention to customer
-                      specifications.
+                      {t.aboutPage.proprietorDesc}
                     </p>
                   </div>
                 </div>
@@ -136,50 +113,34 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E5A93B] mb-2">
-              Service Sectors
+              {t.aboutPage.sectorsEyebrow}
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
-              Marine, General &amp; Automobile Engineering
+              {t.aboutPage.sectorsHeading}
             </h2>
             <p className="text-[#A8B2C1] mt-3 text-base">
-              Our lathe and welding works serve three primary engineering sectors in and around
-              Vedaraniam and Nagapattinam District.
+              {t.aboutPage.sectorsDesc}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#151B26] border border-[#263040] rounded-lg p-6">
-              <Anchor className="w-7 h-7 text-[#E5A93B] mb-4" />
-              <h3 className="font-heading text-xl font-bold text-[#F8FAFC] mb-2">
-                Marine Engineering
-              </h3>
-              <p className="text-sm text-[#A8B2C1] leading-relaxed">
-                Machining, shaft work, and welding support for marine mechanical parts and coastal
-                equipment requirements.
-              </p>
-            </div>
-
-            <div className="bg-[#151B26] border border-[#263040] rounded-lg p-6">
-              <Wrench className="w-7 h-7 text-[#E5A93B] mb-4" />
-              <h3 className="font-heading text-xl font-bold text-[#F8FAFC] mb-2">
-                General Engineering
-              </h3>
-              <p className="text-sm text-[#A8B2C1] leading-relaxed">
-                Custom lathe turning, component repair, and structural welding for local workshops
-                and industrial equipment.
-              </p>
-            </div>
-
-            <div className="bg-[#151B26] border border-[#263040] rounded-lg p-6">
-              <Car className="w-7 h-7 text-[#E5A93B] mb-4" />
-              <h3 className="font-heading text-xl font-bold text-[#F8FAFC] mb-2">
-                Automobile Engineering
-              </h3>
-              <p className="text-sm text-[#A8B2C1] leading-relaxed">
-                Precision machining and welding repairs for automotive shafts, brackets, and
-                mechanical assemblies.
-              </p>
-            </div>
+            {t.aboutPage.sectors.map((sector) => {
+              const Icon = SECTOR_ICONS[sector.id] || Wrench
+              return (
+                <div
+                  key={sector.id}
+                  className="bg-[#151B26] border border-[#263040] rounded-lg p-6"
+                >
+                  <Icon className="w-7 h-7 text-[#E5A93B] mb-4" />
+                  <h3 className="font-heading text-xl font-bold text-[#F8FAFC] mb-2">
+                    {sector.title}
+                  </h3>
+                  <p className="text-sm text-[#A8B2C1] leading-relaxed">
+                    {sector.description}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -190,24 +151,24 @@ export default function About() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#E5A93B] mb-2">
-                Our Standards
+                {t.aboutPage.standardsEyebrow}
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
-                Quality, Workmanship &amp; Values
+                {t.aboutPage.standardsHeading}
               </h2>
             </div>
             <Link
               to="/services"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#E5A93B] hover:text-[#F8FAFC] transition-colors"
             >
-              <span>Explore Our Services</span>
+              <span>{t.home.exploreAllServices}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {VALUES.map((val) => {
-              const Icon = val.icon
+            {t.aboutPage.values.map((val, idx) => {
+              const Icon = VALUE_ICONS[idx] || ShieldCheck
               return (
                 <div
                   key={val.title}

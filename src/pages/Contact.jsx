@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { BUSINESS_INFO } from '../data/business'
 import { SERVICES } from '../data/services'
+import { useLanguage } from '../context/useLanguage'
 import { usePageMeta } from '../utils/usePageMeta'
 
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
@@ -24,6 +25,8 @@ const isEmailJsConfigured = Boolean(
 )
 
 export default function Contact() {
+  const { t } = useLanguage()
+
   usePageMeta({
     title: 'Contact Us | Vedai Engineering Works — Vedaraniam',
     description:
@@ -47,20 +50,20 @@ export default function Contact() {
   const validate = () => {
     const newErrors = {}
     if (!formData.name.trim()) {
-      newErrors.name = 'Please enter your name.'
+      newErrors.name = t.contactPage.errors.name
     }
     const digitsOnly = formData.phone.replace(/\D/g, '')
     if (!digitsOnly || digitsOnly.length < 10) {
-      newErrors.phone = 'Please enter a valid 10-digit phone number.'
+      newErrors.phone = t.contactPage.errors.phone
     }
     if (formData.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      newErrors.email = 'Please enter a valid email address.'
+      newErrors.email = t.contactPage.errors.email
     }
     if (!formData.service) {
-      newErrors.service = 'Please select a service.'
+      newErrors.service = t.contactPage.errors.service
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
-      newErrors.message = 'Please describe your requirement (at least 10 characters).'
+      newErrors.message = t.contactPage.errors.message
     }
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -85,13 +88,12 @@ export default function Contact() {
     if (!isEmailJsConfigured) {
       setStatus({
         type: 'unconfigured',
-        message:
-          'Online email delivery is not configured yet (EmailJS credentials are missing). Please use the WhatsApp Enquiry button below or call us directly so your request reaches us immediately.',
+        message: t.contactPage.statusUnconfigured,
       })
       return
     }
 
-    setStatus({ type: 'loading', message: 'Sending your enquiry...' })
+    setStatus({ type: 'loading', message: t.contactPage.sendingButton })
 
     try {
       await emailjs.send(
@@ -110,8 +112,7 @@ export default function Contact() {
 
       setStatus({
         type: 'success',
-        message:
-          'Thank you! Your enquiry has been sent. We will review your requirement and get back to you.',
+        message: t.contactPage.statusSuccess,
       })
       setFormData({
         name: '',
@@ -123,8 +124,7 @@ export default function Contact() {
     } catch {
       setStatus({
         type: 'error',
-        message:
-          'Unable to send email right now. Please contact us via WhatsApp or phone for immediate assistance.',
+        message: t.contactPage.statusError,
       })
     }
   }
@@ -143,14 +143,13 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E5A93B] mb-3">
-              Get in Touch
+              {t.contactPage.eyebrow}
             </p>
             <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#F8FAFC] leading-tight">
-              Contact {BUSINESS_INFO.name}
+              {t.contactPage.headingPrefix} {t.brand.name}
             </h1>
             <p className="text-base sm:text-lg text-[#A8B2C1] mt-4 leading-relaxed">
-              Reach out by phone, WhatsApp, email, or visit our workshop in Vedaraniam to discuss
-              your engineering requirements.
+              {t.contactPage.subtitle}
             </p>
           </div>
         </div>
@@ -165,17 +164,18 @@ export default function Contact() {
               <div className="bg-[#151B26] border border-[#263040] rounded-lg p-6 space-y-6">
                 <div>
                   <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">
-                    Direct Contact Details
+                    {t.contactPage.directDetails}
                   </h2>
                   <p className="text-sm text-[#A8B2C1] mt-1">
-                    Proprietor: <strong className="text-[#F8FAFC]">{BUSINESS_INFO.proprietor}</strong>
+                    {t.brand.proprietorLabel}:{' '}
+                    <strong className="text-[#F8FAFC]">{BUSINESS_INFO.proprietor}</strong>
                   </p>
                 </div>
 
                 {/* Phone Numbers */}
                 <div className="space-y-3">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    Phone Numbers
+                    {t.contactPage.phoneNumbers}
                   </p>
                   <div className="space-y-2">
                     {BUSINESS_INFO.phones.map((phone) => (
@@ -194,7 +194,7 @@ export default function Contact() {
                 {/* WhatsApp */}
                 <div className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    WhatsApp
+                    {t.contactPage.whatsappLabel}
                   </p>
                   <a
                     href={BUSINESS_INFO.whatsapp.getUrl()}
@@ -203,14 +203,14 @@ export default function Contact() {
                     className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-md bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>Message on WhatsApp</span>
+                    <span>{t.contactPage.whatsappButton}</span>
                   </a>
                 </div>
 
                 {/* Email */}
                 <div className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    Email Address
+                    {t.contactPage.emailLabel}
                   </p>
                   <a
                     href={BUSINESS_INFO.emailHref}
@@ -224,7 +224,7 @@ export default function Contact() {
                 {/* Address */}
                 <div className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    Workshop Address
+                    {t.contactPage.addressLabel}
                   </p>
                   <div className="flex items-start gap-3 p-3.5 rounded-md bg-[#0C1017] border border-[#263040] text-sm text-[#A8B2C1] leading-relaxed">
                     <MapPin className="w-4 h-4 text-[#E5A93B] shrink-0 mt-1" />
@@ -244,7 +244,7 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5A93B] hover:underline pt-1"
                   >
-                    <span>Open in Google Maps</span>
+                    <span>{t.contactPage.openInMaps}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -266,10 +266,10 @@ export default function Contact() {
             <div className="lg:col-span-7">
               <div className="bg-[#151B26] border border-[#263040] rounded-lg p-6 sm:p-8">
                 <h2 className="font-heading text-2xl font-bold text-[#F8FAFC] mb-2">
-                  Send an Engineering Enquiry
+                  {t.contactPage.formHeading}
                 </h2>
                 <p className="text-sm text-[#A8B2C1] mb-6">
-                  Share your component or service requirement below.
+                  {t.contactPage.formSubtitle}
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -279,14 +279,14 @@ export default function Contact() {
                         htmlFor="customer-name"
                         className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
                       >
-                        Customer Name *
+                        {t.contactPage.nameLabel}
                       </label>
                       <input
                         id="customer-name"
                         type="text"
                         value={formData.name}
                         onChange={handleChange('name')}
-                        placeholder="Your full name"
+                        placeholder={t.contactPage.namePlaceholder}
                         className="w-full px-3.5 py-2.5 rounded-md bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/50"
                       />
                       {errors.name && (
@@ -299,14 +299,14 @@ export default function Contact() {
                         htmlFor="phone-number"
                         className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
                       >
-                        Phone Number *
+                        {t.contactPage.phoneLabel}
                       </label>
                       <input
                         id="phone-number"
                         type="tel"
                         value={formData.phone}
                         onChange={handleChange('phone')}
-                        placeholder="e.g. 94434 10190"
+                        placeholder={t.contactPage.phonePlaceholder}
                         className="w-full px-3.5 py-2.5 rounded-md bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/50"
                       />
                       {errors.phone && (
@@ -321,14 +321,14 @@ export default function Contact() {
                         htmlFor="customer-email"
                         className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
                       >
-                        Email (Optional)
+                        {t.contactPage.emailFieldLabel}
                       </label>
                       <input
                         id="customer-email"
                         type="email"
                         value={formData.email}
                         onChange={handleChange('email')}
-                        placeholder="you@example.com"
+                        placeholder={t.contactPage.emailPlaceholder}
                         className="w-full px-3.5 py-2.5 rounded-md bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/50"
                       />
                       {errors.email && (
@@ -341,7 +341,7 @@ export default function Contact() {
                         htmlFor="service-required"
                         className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
                       >
-                        Service Required *
+                        {t.contactPage.serviceLabel}
                       </label>
                       <select
                         id="service-required"
@@ -351,11 +351,11 @@ export default function Contact() {
                       >
                         {SERVICES.map((s) => (
                           <option key={s.id} value={s.title}>
-                            {s.title}
+                            {t.servicesPage.items[s.id]?.title || s.title}
                           </option>
                         ))}
                         <option value="Other Engineering Requirement">
-                          Other Engineering Requirement
+                          {t.contactPage.otherService}
                         </option>
                       </select>
                       {errors.service && (
@@ -369,14 +369,14 @@ export default function Contact() {
                       htmlFor="enquiry-message"
                       className="block text-xs font-semibold uppercase tracking-wider text-[#A8B2C1] mb-2"
                     >
-                      Message / Requirement Details *
+                      {t.contactPage.messageLabel}
                     </label>
                     <textarea
                       id="enquiry-message"
                       rows={5}
                       value={formData.message}
                       onChange={handleChange('message')}
-                      placeholder="Briefly describe the lathe, welding, or engineering work you need..."
+                      placeholder={t.contactPage.messagePlaceholder}
                       className="w-full px-3.5 py-2.5 rounded-md bg-[#0C1017] border border-[#263040] focus:border-[#E5A93B] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-[#A8B2C1]/50 resize-y"
                     />
                     {errors.message && (
@@ -405,7 +405,7 @@ export default function Contact() {
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-xs transition-colors"
                       >
                         <MessageCircle className="w-4 h-4" />
-                        <span>Send This Enquiry via WhatsApp</span>
+                        <span>{t.contactPage.sendViaWhatsappButton}</span>
                       </a>
                     </div>
                   )}
@@ -418,7 +418,9 @@ export default function Contact() {
                     >
                       <Send className="w-4 h-4" />
                       <span>
-                        {status.type === 'loading' ? 'Sending...' : 'Submit Enquiry'}
+                        {status.type === 'loading'
+                          ? t.contactPage.sendingButton
+                          : t.contactPage.submitButton}
                       </span>
                     </button>
 
@@ -429,7 +431,7 @@ export default function Contact() {
                       className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#0C1017] hover:bg-[#1C2432] border border-[#263040] text-[#F8FAFC] font-medium text-sm transition-colors"
                     >
                       <MessageCircle className="w-4 h-4 text-[#E5A93B]" />
-                      <span>Enquire via WhatsApp</span>
+                      <span>{t.contactPage.whatsappEnquiryButton}</span>
                     </a>
                   </div>
                 </form>

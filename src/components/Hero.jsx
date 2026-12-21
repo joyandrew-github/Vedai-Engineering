@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ArrowRight, Phone } from 'lucide-react'
 import StrokeText from './StrokeText'
-import { BUSINESS_INFO } from '../data/business'
+import { useLanguage } from '../context/useLanguage'
 
 export default function Hero() {
+  const { lang, t } = useLanguage()
   const videoRef = useRef(null)
   const canvasRef = useRef(null)
   const [videoFailed, setVideoFailed] = useState(false)
@@ -148,25 +149,26 @@ export default function Hero() {
           className="max-w-3xl"
         >
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#E5A93B] mb-2">
-            {BUSINESS_INFO.name}
+            {t.brand.name}
           </p>
 
           {/* Category Strip with Gold Dividers */}
           <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#F8FAFC] mb-4">
-            <span>Marine</span>
+            <span>{t.hero.sectors[0]}</span>
             <span className="text-[#E5A93B]">|</span>
-            <span>General</span>
+            <span>{t.hero.sectors[1]}</span>
             <span className="text-[#E5A93B]">|</span>
-            <span>Automobiles</span>
+            <span>{t.hero.sectors[2]}</span>
           </div>
 
           {/* Short Gold Accent Bar */}
           <div className="w-12 h-1 rounded-full bg-[#E5A93B] mb-6" />
 
           <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F8FAFC] leading-[1.08] tracking-tight mb-6">
-            <span className="block mb-2">Engineering Excellence.</span>
+            <span className="block mb-2">{t.hero.headingLine1}</span>
             <StrokeText
-              text="Built on Precision."
+              key={lang}
+              text={t.hero.headingLine2}
               className="stroke-text--left"
               strokeColor="#E5A93B"
               fillColor="#E5A93B"
@@ -179,10 +181,10 @@ export default function Hero() {
               trigger="mount"
               fillMode="wipe"
               wipeFrom="left"
-              fontSize={62}
+              fontSize={lang === 'ta' ? 50 : 62}
               fontWeight={700}
-              fontFamily="'Outfit', system-ui, sans-serif"
-              letterSpacing={-1.5}
+              fontFamily="'Outfit', 'Noto Sans Tamil', system-ui, sans-serif"
+              letterSpacing={lang === 'ta' ? 0 : -1.5}
               hoverRedraw
               shadow
               shadowColor="rgba(229, 169, 59, 0.35)"
@@ -190,8 +192,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-base sm:text-lg lg:text-xl text-[#A8B2C1] leading-relaxed max-w-xl mb-9">
-            Reliable lathe and welding works for marine, general and automobile engineering
-            applications.
+            {t.hero.subtitle}
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -199,7 +200,7 @@ export default function Hero() {
               to="/services"
               className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#E5A93B] hover:bg-[#C88D1E] text-[#0C1017] font-semibold text-sm sm:text-base transition-colors shadow-lg shadow-[#E5A93B]/15"
             >
-              <span>Explore Our Services</span>
+              <span>{t.hero.primaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 
@@ -208,7 +209,7 @@ export default function Hero() {
               className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#0C1017]/75 hover:bg-[#151B26] text-[#F8FAFC] border border-[#F8FAFC]/35 hover:border-[#E5A93B] font-semibold text-sm sm:text-base transition-colors backdrop-blur-sm"
             >
               <Phone className="w-4 h-4 text-[#F8FAFC]" />
-              <span>Contact Us</span>
+              <span>{t.hero.secondaryCta}</span>
             </Link>
           </div>
         </motion.div>

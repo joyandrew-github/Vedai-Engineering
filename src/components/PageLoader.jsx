@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { BUSINESS_INFO } from '../data/business'
+import { useLanguage } from '../context/useLanguage'
 
 export default function PageLoader() {
+  const { t } = useLanguage()
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return false
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
@@ -98,7 +100,7 @@ export default function PageLoader() {
             </div>
 
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E5A93B]">
-              {BUSINESS_INFO.tagline}
+              {t.brand.tagline}
             </p>
           </motion.div>
         </motion.div>

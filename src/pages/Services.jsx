@@ -13,6 +13,7 @@ import {
 import CTASection from '../components/CTASection'
 import { SERVICES } from '../data/services'
 import { BUSINESS_INFO } from '../data/business'
+import { useLanguage } from '../context/useLanguage'
 import { usePageMeta } from '../utils/usePageMeta'
 
 const ICON_MAP = {
@@ -24,6 +25,8 @@ const ICON_MAP = {
 }
 
 export default function Services() {
+  const { t } = useLanguage()
+
   usePageMeta({
     title: 'Services | Lathe & Welding Works — Vedai Engineering Works',
     description:
@@ -37,14 +40,13 @@ export default function Services() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E5A93B] mb-3">
-              What We Do
+              {t.servicesPage.eyebrow}
             </p>
             <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#F8FAFC] leading-tight">
-              Engineering &amp; Workshop Services
+              {t.servicesPage.heading}
             </h1>
             <p className="text-base sm:text-lg text-[#A8B2C1] mt-4 leading-relaxed">
-              Dedicated lathe works and welding works supporting marine, general, and automobile
-              engineering requirements in Vedaraniam and Nagapattinam District.
+              {t.servicesPage.subtitle}
             </p>
           </div>
         </div>
@@ -56,6 +58,7 @@ export default function Services() {
           {SERVICES.map((service, index) => {
             const Icon = ICON_MAP[service.iconName] || Wrench
             const isReversed = index % 2 === 1
+            const localized = t.servicesPage.items[service.id] || service
 
             return (
               <motion.article
@@ -80,7 +83,7 @@ export default function Services() {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-4 left-4 px-3 py-1 rounded-sm bg-[#0C1017]/90 border border-[#263040] text-xs font-semibold uppercase tracking-wider text-[#E5A93B]">
-                    {service.category}
+                    {localized.category}
                   </div>
                 </div>
 
@@ -96,16 +99,16 @@ export default function Services() {
                         <Icon className="w-5 h-5 text-[#E5A93B]" />
                       </div>
                       <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
-                        {service.title}
+                        {localized.title}
                       </h2>
                     </div>
 
                     <p className="text-base text-[#A8B2C1] leading-relaxed mb-4">
-                      {service.detailDescription}
+                      {localized.detailDescription}
                     </p>
 
                     <ul className="space-y-2.5 mb-6">
-                      {service.highlights.map((point) => (
+                      {localized.highlights.map((point) => (
                         <li key={point} className="flex items-start gap-2.5 text-sm text-[#F8FAFC]/90">
                           <CheckCircle2 className="w-4 h-4 text-[#E5A93B] shrink-0 mt-0.5" />
                           <span>{point}</span>
@@ -119,7 +122,9 @@ export default function Services() {
                       to={`/contact?service=${encodeURIComponent(service.title)}`}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#E5A93B] hover:bg-[#C88D1E] text-[#0C1017] font-semibold text-sm transition-colors"
                     >
-                      <span>Enquire for {service.title}</span>
+                      <span>
+                        {t.servicesPage.enquireFor} {localized.title}
+                      </span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
 
@@ -132,7 +137,7 @@ export default function Services() {
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#0C1017] hover:bg-[#1C2432] border border-[#263040] text-[#F8FAFC] text-sm font-medium transition-colors"
                     >
                       <MessageCircle className="w-4 h-4 text-[#E5A93B]" />
-                      <span>WhatsApp Enquiry</span>
+                      <span>{t.servicesPage.whatsappEnquiry}</span>
                     </a>
                   </div>
                 </div>

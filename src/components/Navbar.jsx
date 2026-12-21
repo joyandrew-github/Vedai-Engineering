@@ -1,28 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react'
-import { ArrowRight, Phone } from 'lucide-react'
+import { ArrowRight, Phone, Globe } from 'lucide-react'
 import { SERVICES } from '../data/services'
 import { BUSINESS_INFO } from '../data/business'
+import { useLanguage } from '../context/useLanguage'
 import './Navbar.css'
 
 const SPRING = { type: 'spring', stiffness: 200, damping: 38 }
-
-const NAV_ITEMS = [
-  { key: 'home', label: 'Home', path: '/' },
-  { key: 'about', label: 'About', path: '/about' },
-  {
-    key: 'services',
-    label: 'Services',
-    path: '/services',
-    dropdown: SERVICES.map((s) => ({
-      label: s.title,
-      path: `/services#${s.id}`,
-    })),
-  },
-  { key: 'gallery', label: 'Our Work', path: '/gallery' },
-  { key: 'contact', label: 'Contact', path: '/contact' },
-]
 
 function getRouteKey(pathname) {
   if (pathname === '/') return 'home'
@@ -35,6 +20,7 @@ function getRouteKey(pathname) {
 
 export default function Navbar() {
   const { pathname } = useLocation()
+  const { lang, setLang, t } = useLanguage()
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
   const [openIndex, setOpenIndex] = useState(null)
@@ -43,6 +29,22 @@ export default function Navbar() {
   const closeTimer = useRef(null)
 
   const routeKey = getRouteKey(pathname)
+
+  const navItems = [
+    { key: 'home', label: t.nav.home, path: '/' },
+    { key: 'about', label: t.nav.about, path: '/about' },
+    {
+      key: 'services',
+      label: t.nav.services,
+      path: '/services',
+      dropdown: SERVICES.map((s) => ({
+        label: t.servicesPage.items[s.id]?.title || s.title,
+        path: `/services#${s.id}`,
+      })),
+    },
+    { key: 'gallery', label: t.nav.gallery, path: '/gallery' },
+    { key: 'contact', label: t.nav.contact, path: '/contact' },
+  ]
 
   useMotionValueEvent(scrollY, 'change', (v) => {
     const nextScrolled = v > 60
@@ -118,7 +120,6 @@ export default function Navbar() {
     return () => window.removeEventListener('resize', handler)
   }, [])
 
-  // 8% of viewport per side, minimum 24px — grows naturally with screen width
   const sideInset = !isMobile && scrolled ? Math.max(24, vw * 0.08) : 0
 
   const handleEnter = (idx) => {
@@ -179,7 +180,7 @@ export default function Navbar() {
         >
           <motion.img
             src="/images/vedai-logo-dark.png"
-            alt="Vedai Engineering Works"
+            alt={t.brand.name}
             className="navbar__logo-img"
             animate={{ height: scrolled ? 36 : 44 }}
             transition={SPRING}
@@ -188,12 +189,12 @@ export default function Navbar() {
 
         {/* Nav links */}
         <ul className="navbar__links">
-          {NAV_ITEMS.map((item, idx) => {
+          {navItems.map((item, idx) => {
             const hasDropdown = Boolean(item.dropdown?.length)
             const isItemActive = activeKey === item.key
             return (
               <li
-                key={item.label}
+                key={item.key}
                 className="navbar__item"
                 style={{ zIndex: openIndex === idx ? 20 : 1 }}
                 onMouseEnter={() => hasDropdown && handleEnter(idx)}
@@ -243,7 +244,7 @@ export default function Navbar() {
                     >
                       <ul>
                         {item.dropdown.map((d) => (
-                          <li key={d.label}>
+                          <li key={d.path}>
                             <NavLink
                               to={d.path}
                               className="navbar__dropdown-link"
@@ -265,35 +266,67 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Contact CTA */}
-        <motion.div
-          animate={{ scale: scrolled ? 0.94 : 1 }}
-          transition={SPRING}
-          style={{ flexShrink: 0 }}
-          className="navbar__cta--desktop"
-        >
-          <NavLink
-            to="/contact"
-            className="navbar__cta"
-            onClick={() => setScrollSection(null)}
+        {/* Language Toggle + Contact CTA (Desktop) */}
+        <div className="flex items-center gap-2.5 ml-auto lg:ml-0 shrink-0">
+          <div
+            role="group"
+            aria-label="Language selector"
+            className="inline-flex items-center rounded-full bg-[#0C1017]/80 border border-[#263040] p-0.5 text-xs font-semibold"
           >
-            <span>Contact Us</span>
-            <ArrowRight className="w-4 h-4" />
-          </NavLink>
-        </motion.div>
+            <Globe className="w-3.5 h-3.5 text-[#E5A93B] ml-2 mr-1 hidden sm:block" />
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-[#E5A93B] text-[#0C1017]'
+                  : 'text-[#A8B2C1] hover:text-[#F8FAFC]'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('ta')}
+              className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                lang === 'ta'
+                  ? 'bg-[#E5A93B] text-[#0C1017]'
+                  : 'text-[#A8B2C1] hover:text-[#F8FAFC]'
+              }`}
+            >
+              தமிழ்
+            </button>
+          </div>
 
-        {/* Burger */}
-        <button
-          type="button"
-          className={`navbar__burger ${mobileOpen ? 'is-active' : ''}`}
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((v) => !v)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+          <motion.div
+            animate={{ scale: scrolled ? 0.94 : 1 }}
+            transition={SPRING}
+            style={{ flexShrink: 0 }}
+            className="navbar__cta--desktop"
+          >
+            <NavLink
+              to="/contact"
+              className="navbar__cta"
+              onClick={() => setScrollSection(null)}
+            >
+              <span>{t.nav.contactUs}</span>
+              <ArrowRight className="w-4 h-4" />
+            </NavLink>
+          </motion.div>
+
+          {/* Burger */}
+          <button
+            type="button"
+            className={`navbar__burger ${mobileOpen ? 'is-active' : ''}`}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </motion.nav>
 
       {/* ── MOBILE DRAWER ───────────────────────────────────── */}
@@ -307,9 +340,9 @@ export default function Navbar() {
             transition={{ duration: 0.24, ease: 'easeInOut' }}
           >
             <ul>
-              {NAV_ITEMS.map((item) =>
+              {navItems.map((item) =>
                 item.dropdown?.length ? (
-                  <li key={item.label} className="navbar__mobile-item">
+                  <li key={item.key} className="navbar__mobile-item">
                     <details>
                       <summary>
                         <span>{item.label}</span>
@@ -324,11 +357,11 @@ export default function Navbar() {
                               setScrollSection(null)
                             }}
                           >
-                            All {item.label}
+                            {t.nav.allServices}
                           </NavLink>
                         </li>
                         {item.dropdown.map((d) => (
-                          <li key={d.label}>
+                          <li key={d.path}>
                             <NavLink
                               to={d.path}
                               onClick={() => {
@@ -344,7 +377,7 @@ export default function Navbar() {
                     </details>
                   </li>
                 ) : (
-                  <li key={item.label}>
+                  <li key={item.key}>
                     <NavLink
                       to={item.path}
                       end={item.path === '/'}
@@ -371,7 +404,7 @@ export default function Navbar() {
                 setScrollSection(null)
               }}
             >
-              <span>Contact Us</span>
+              <span>{t.nav.contactUs}</span>
               <ArrowRight className="w-4 h-4" />
             </NavLink>
 

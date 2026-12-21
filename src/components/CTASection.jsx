@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ArrowRight, MessageCircle, Phone, Mail } from 'lucide-react'
 import { BUSINESS_INFO } from '../data/business'
+import { useLanguage } from '../context/useLanguage'
 
 export default function CTASection() {
+  const { t } = useLanguage()
   const cardRef = useRef(null)
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false })
 
@@ -75,13 +77,13 @@ export default function CTASection() {
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#151B26]/90 border border-[#E5A93B]/40 text-xs font-semibold uppercase tracking-widest text-[#E5A93B]">
                 <span className="w-2 h-2 rounded-full bg-[#E5A93B] animate-pulse" />
-                <span>{BUSINESS_INFO.name}</span>
+                <span>{t.brand.name}</span>
               </div>
 
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F8FAFC] tracking-tight leading-[1.1]">
-                Have an{' '}
+                {t.cta.headingPre}{' '}
                 <span className="relative inline-block text-[#E5A93B]">
-                  Engineering Requirement?
+                  {t.cta.headingHighlight}
                   <motion.span
                     aria-hidden="true"
                     initial={{ scaleX: 0 }}
@@ -94,8 +96,7 @@ export default function CTASection() {
               </h2>
 
               <p className="text-base sm:text-lg text-[#A8B2C1] leading-relaxed max-w-xl">
-                Reach out to discuss your lathe, welding, marine, general, or automobile
-                engineering job work with our workshop in Vedaraniam.
+                {t.cta.desc}
               </p>
 
               {/* Verified Contact Pills */}
@@ -115,7 +116,7 @@ export default function CTASection() {
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#151B26]/85 border border-[#263040] hover:border-[#E5A93B] text-xs sm:text-sm font-medium text-[#A8B2C1] hover:text-[#F8FAFC] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#E5A93B]" />
-                  <span>Email Us</span>
+                  <span>{t.cta.emailUs}</span>
                 </a>
               </div>
             </div>
@@ -124,11 +125,10 @@ export default function CTASection() {
             <div className="lg:col-span-5">
               <div className="rounded-xl bg-[#0C1017]/80 backdrop-blur-md border border-[#E5A93B]/30 p-6 sm:p-7 space-y-4 shadow-xl">
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#E5A93B]">
-                  Start Your Enquiry
+                  {t.cta.panelEyebrow}
                 </p>
                 <p className="text-sm text-[#A8B2C1] leading-relaxed">
-                  Send us your component details or connect directly via WhatsApp for quick
-                  workshop coordination.
+                  {t.cta.panelDesc}
                 </p>
 
                 <div className="flex flex-col gap-3 pt-1">
@@ -142,7 +142,7 @@ export default function CTASection() {
                       transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' }}
                       className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12"
                     />
-                    <span className="relative z-10">Get in Touch</span>
+                    <span className="relative z-10">{t.cta.getInTouch}</span>
                     <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                   </Link>
 
@@ -153,7 +153,7 @@ export default function CTASection() {
                     className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#151B26] hover:bg-[#1C2432] border border-[#263040] hover:border-[#E5A93B]/60 text-[#F8FAFC] font-semibold text-sm sm:text-base transition-all"
                   >
                     <MessageCircle className="w-4 h-4 text-[#E5A93B]" />
-                    <span>Chat on WhatsApp</span>
+                    <span>{t.cta.chatWhatsapp}</span>
                   </a>
                 </div>
               </div>

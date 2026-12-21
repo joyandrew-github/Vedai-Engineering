@@ -10,6 +10,7 @@ import About from './pages/About'
 import Services from './pages/Services'
 import Gallery from './pages/Gallery'
 import Contact from './pages/Contact'
+import { useLanguage } from './context/useLanguage'
 
 function ScrollToTopOnNavigate() {
   const { pathname, hash } = useLocation()
@@ -29,22 +30,24 @@ function ScrollToTopOnNavigate() {
 }
 
 function NotFound() {
+  const { t } = useLanguage()
+
   return (
     <section className="py-24 px-4 text-center max-w-xl mx-auto">
       <p className="text-xs font-semibold uppercase tracking-widest text-[#E5A93B] mb-2">
-        404 — Page Not Found
+        {t.common.notFoundEyebrow}
       </p>
       <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#F8FAFC] mb-4">
-        Page Not Found
+        {t.common.notFoundTitle}
       </h1>
       <p className="text-[#A8B2C1] mb-8">
-        The page you are looking for does not exist or may have been moved.
+        {t.common.notFoundDesc}
       </p>
       <Link
         to="/"
         className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-[#E5A93B] hover:bg-[#C88D1E] text-[#0C1017] font-semibold text-sm transition-colors"
       >
-        Return to Home
+        {t.common.returnHome}
       </Link>
     </section>
   )
