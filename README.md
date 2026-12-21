@@ -1,16 +1,110 @@
-# React + Vite
+# VEDAI ENGINEERING WORKS
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Official business website for **VEDAI ENGINEERING WORKS**, an engineering workshop in Vedaraniam, Nagapattinam District, Tamil Nadu, India.
 
-Currently, two official plugins are available:
+> **Precision Engineering. Reliable Workmanship.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Business Overview
 
-## React Compiler
+- **Company Name:** VEDAI ENGINEERING WORKS
+- **Proprietor:** S. P. Selvaraj
+- **Primary Services:** Lathe Works, Welding Works
+- **Engineering Categories:** Marine Engineering, General Engineering, Automobile Engineering
+- **Address:** No. 19-A, Melamadavilagam, Vedaraniam - 614810, Nagapattinam District, Tamil Nadu, India
+- **Contact Numbers:** `94434 10190`, `98653 26590`
+- **Email:** `andrewjuliya190@gmail.com`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- **React 19** & **Vite**
+- **JavaScript (ES Modules)**
+- **Tailwind CSS v4**
+- **React Router DOM**
+- **Motion** (`motion/react`) & **GSAP**
+- **Lucide React**
+- **EmailJS** (`@emailjs/browser`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Features
+
+- **5 Dedicated Pages:** Home (`/`), About (`/about`), Services (`/services`), Our Work (`/gallery`), and Contact (`/contact`) with SPA routing (`vercel.json`).
+- **Bilingual Support (EN / தமிழ்):** Instant language switcher in the navigation bar with `localStorage` persistence and `Noto Sans Tamil` typography.
+- **Hero Showcase:** Full-screen looping industrial background video (`/videos/vedai-industrial-hero.mp4`) with static poster fallback, `prefers-reduced-motion` support, and `<StrokeText />` heading animation.
+- **Interactive Motion Components:** Morphing floating-pill scroll-spy `Navbar`, `<ScrollVelocity />` marquee ticker, scrolling gallery preview, gallery lightbox with keyboard navigation, and rotating-border contact form CTA.
+- **Direct Contact Actions:** Click-to-call phone links, WhatsApp click-to-chat, Google Maps embed & directions link, and EmailJS-ready enquiry form with WhatsApp fallback when EmailJS credentials are not configured.
+
+## Project Structure
+
+```text
+public/
+  favicon.svg
+  images/                  # Industrial photography & official logo assets
+  videos/                  # Hero background MP4 video
+src/
+  components/
+    BackToTop.jsx
+    CTASection.jsx
+    Footer.jsx
+    Hero.jsx
+    Navbar.jsx / Navbar.css
+    PageLoader.jsx
+    ScrollVelocity.jsx / ScrollVelocity.css
+    ServiceCard.jsx
+    StrokeText.jsx / StrokeText.css
+    WhatsAppButton.jsx
+  context/
+    LanguageContext.jsx
+    useLanguage.js
+  data/
+    business.js            # Verified contact, address, and map details
+    gallery.js             # Centralized gallery items & categories
+    services.js            # Service definitions
+    translations.js        # English (en) & Tamil (ta) copy
+  pages/
+    Home.jsx
+    About.jsx
+    Services.jsx
+    Gallery.jsx
+    Contact.jsx / Contact.css
+  utils/
+    usePageMeta.js
+  App.jsx
+  index.css
+  main.jsx
+```
+
+## Local Development
+
+1. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+2. **Start the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+3. **Lint & build for production**
+
+   ```bash
+   npm run lint
+   npm run build
+   ```
+
+## Optional EmailJS Configuration
+
+To enable direct email delivery from the Contact enquiry form, create a `.env` file based on `.env.example`:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+If these environment variables are not configured, the form informs the visitor and provides a pre-filled **Send via WhatsApp** option.
+
+## Deployment
+
+The project includes `vercel.json` for client-side React Router rewrites and is ready for deployment on **Vercel**.
