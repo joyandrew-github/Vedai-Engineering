@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0C1017;
+  --color-bg-secondary: #151B26;
+  --color-accent: #E5A93B;
+  --color-accent-hover: #C88D1E;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #A8B2C1;
+  --color-border-industrial: #263040;
+
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #0C1017;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0C1017;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle industrial grid pattern utility */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(38, 48, 64, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 48, 64, 0.25) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom scrollbar for dark industrial aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C1017;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263040;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5A93B;
+}
+
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gallery-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  animation: gallery-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-marquee-track {
+    animation: none;
+  }
+}
