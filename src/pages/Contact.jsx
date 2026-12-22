@@ -31,13 +31,20 @@ const isEmailJsConfigured = Boolean(
 )
 
 export default function Contact() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const rootRef = useRef(null)
 
   usePageMeta({
-    title: 'Contact Us | Vedai Engineering Works — Vedaraniam',
+    title:
+      lang === 'ta'
+        ? 'தொடர்பு கொள்ள | வேதை இன்ஜினியரிங் ஒர்க்ஸ் — வேதாரண்யம்'
+        : 'Contact Us | Vedai Engineering Works — Vedaraniam, Tamil Nadu',
     description:
-      'Contact Vedai Engineering Works in Vedaraniam, Nagapattinam District. Call 94434 10190 or 98653 26590, message on WhatsApp, or send an engineering enquiry.',
+      lang === 'ta'
+        ? 'வேதாரண்யம் நாகப்பட்டினம் மாவட்டத்தில் உள்ள வேதை இன்ஜினியரிங் ஒர்க்ஸைத் தொடர்பு கொள்ள: 94434 10190, 98653 26590 அல்லது வாட்ஸ்அப் மூலம் விசாரிக்கவும்.'
+        : 'Contact Vedai Engineering Works at No. 19-A, Melamadavilagam, Vedaraniam - 614810, Nagapattinam District. Call 94434 10190 or 98653 26590, or enquire via WhatsApp.',
+    keywords:
+      'Contact Vedai Engineering Works, Engineering Workshop Vedaraniam Phone Number, Lathe Works Vedaraniam Address, Welding Works Nagapattinam',
   })
 
   const [searchParams] = useSearchParams()

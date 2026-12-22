@@ -6,12 +6,19 @@ import { useLanguage } from '../context/useLanguage'
 import { usePageMeta } from '../utils/usePageMeta'
 
 export default function Gallery() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
 
   usePageMeta({
-    title: 'Our Work | Industrial Reference Gallery — Vedai Engineering Works',
+    title:
+      lang === 'ta'
+        ? 'எங்கள் பணிகள் | வேதை இன்ஜினியரிங் ஒர்க்ஸ் — வேதாரண்யம்'
+        : 'Our Work | Lathe & Welding Gallery — Vedai Engineering Works',
     description:
-      'Illustrative industrial engineering gallery showcasing lathe works, welding works, marine, general, and automobile engineering focus areas.',
+      lang === 'ta'
+        ? 'லேத் மெஷினிங், வெல்டிங், கடல்சார், பொது மற்றும் ஆட்டோமொபைல் பொறியியல் பணிகளின் காட்சித் தொகுப்பு.'
+        : 'Explore lathe works, welding works, marine engineering, general engineering, and automobile engineering visual references from Vedai Engineering Works.',
+    keywords:
+      'Lathe Machining Gallery, Welding Works Vedaraniam, Marine Engineering Components, Metal Fabrication Nagapattinam, Vedai Engineering Works',
   })
 
   const [selectedCategory, setSelectedCategory] = useState('All')

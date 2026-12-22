@@ -25,12 +25,19 @@ const ICON_MAP = {
 }
 
 export default function Services() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
 
   usePageMeta({
-    title: 'Services | Lathe & Welding Works — Vedai Engineering Works',
+    title:
+      lang === 'ta'
+        ? 'சேவைகள் | லேத் & வெல்டிங் பணிகள் — வேதை இன்ஜினியரிங் ஒர்க்ஸ்'
+        : 'Services | Lathe, Welding & Marine Engineering in Vedaraniam',
     description:
-      'Explore Lathe Works, Welding Works, Marine Engineering, General Engineering, and Automobile Engineering services at Vedai Engineering Works in Vedaraniam.',
+      lang === 'ta'
+        ? 'வேதை இன்ஜினியரிங் ஒர்க்ஸில் லேத் பணிகள், வெல்டிங் பணிகள், கடல்சார், பொது மற்றும் ஆட்டோமொபைல் பொறியியல் சேவைகள்.'
+        : 'Lathe Works in Vedaraniam, Welding Works in Vedaraniam, Marine Engineering Services, General Engineering, and Automobile Engineering at Vedai Engineering Works.',
+    keywords:
+      'Lathe Works in Vedaraniam, Welding Works in Vedaraniam, Marine Engineering Services, General Engineering Works Nagapattinam, Automobile Engineering Vedaraniam',
   })
 
   return (

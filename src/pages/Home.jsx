@@ -24,12 +24,19 @@ import { usePageMeta } from '../utils/usePageMeta'
 const WHY_ICONS = [ShieldCheck, Crosshair, Clock, Handshake]
 
 export default function Home() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
 
   usePageMeta({
-    title: 'Vedai Engineering Works | Lathe & Welding Works in Vedaraniam',
+    title:
+      lang === 'ta'
+        ? 'வேதை இன்ஜினியரிங் ஒர்க்ஸ் | வேதாரண்யத்தில் லேத் & வெல்டிங் பணிகள்'
+        : 'Vedai Engineering Works | Lathe & Welding Works in Vedaraniam',
     description:
-      'Vedai Engineering Works in Vedaraniam, Nagapattinam District, Tamil Nadu. Precision lathe works and welding works for marine, general, and automobile engineering.',
+      lang === 'ta'
+        ? 'தமிழ்நாடு நாகப்பட்டினம் மாவட்டம் வேதாரண்யத்தில் கடல்சார், பொது மற்றும் ஆட்டோமொபைல் பொறியியலுக்கான துல்லியமான லேத் மற்றும் வெல்டிங் பணிகள்.'
+        : 'Vedai Engineering Works in Vedaraniam, Nagapattinam District, Tamil Nadu. Precision lathe works and welding works for marine, general, and automobile engineering.',
+    keywords:
+      'Lathe Works in Vedaraniam, Welding Works in Vedaraniam, Engineering Works in Nagapattinam, Marine Engineering Services, Automobile Engineering, General Engineering, Vedai Engineering Works',
   })
 
   return (

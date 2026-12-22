@@ -20,12 +20,19 @@ const VALUE_ICONS = [Target, ShieldCheck, Handshake]
 const SECTOR_ICONS = { marine: Anchor, general: Wrench, auto: Car }
 
 export default function About() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
 
   usePageMeta({
-    title: 'About Us | Vedai Engineering Works — Vedaraniam',
+    title:
+      lang === 'ta'
+        ? 'எங்களைப் பற்றி | வேதை இன்ஜினியரிங் ஒர்க்ஸ் — வேதாரண்யம்'
+        : 'About Us | Vedai Engineering Works — Vedaraniam, Nagapattinam',
     description:
-      'Learn about Vedai Engineering Works, led by proprietor S. P. Selvaraj in Vedaraniam, Tamil Nadu. Lathe and welding works for marine, general, and automobile engineering.',
+      lang === 'ta'
+        ? 'உரிமையாளர் S. P. செல்வராஜ் வழிநடத்தும் வேதை இன்ஜினியரிங் ஒர்க்ஸ் — வேதாரண்யத்தில் கடல்சார், பொது மற்றும் ஆட்டோமொபைல் பொறியியல் பணிமனை.'
+        : 'Learn about Vedai Engineering Works, led by proprietor S. P. Selvaraj in Vedaraniam, Nagapattinam District. Lathe and welding works for marine, general, and automobile engineering.',
+    keywords:
+      'Vedai Engineering Works, S. P. Selvaraj, Engineering Works in Vedaraniam, Nagapattinam Engineering Workshop, Lathe and Welding Workshop Tamil Nadu',
   })
 
   return (

@@ -14,6 +14,7 @@
       content="Lathe Works in Vedaraniam, Welding Works in Vedaraniam, Engineering Works in Nagapattinam, Marine Engineering Services, Automobile Engineering, General Engineering, Vedai Engineering Works"
     />
     <meta name="author" content="Vedai Engineering Works" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0C1017" />
 
     <!-- Open Graph -->
@@ -23,8 +24,21 @@
       property="og:description"
       content="Precision lathe and welding works for marine, general, and automobile engineering applications in Vedaraniam, Tamil Nadu."
     />
+    <meta property="og:image" content="/images/hero-machinery.jpg" />
+    <meta property="og:image:alt" content="Vedai Engineering Works industrial lathe machining workshop" />
+    <meta property="og:url" content="/" />
     <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="ta_IN" />
     <meta property="og:site_name" content="Vedai Engineering Works" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vedai Engineering Works | Lathe &amp; Welding Works in Vedaraniam" />
+    <meta
+      name="twitter:description"
+      content="Reliable lathe and welding works for marine, general, and automobile engineering applications in Vedaraniam, Nagapattinam District."
+    />
+    <meta name="twitter:image" content="/images/hero-machinery.jpg" />
 
     <!-- Google Fonts: Outfit, Plus Jakarta Sans & Noto Sans Tamil -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,10 +52,13 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": ["LocalBusiness", "ProfessionalService"],
         "name": "Vedai Engineering Works",
+        "alternateName": "வேதை இன்ஜினியரிங் ஒர்க்ஸ்",
         "description": "Precision engineering workshop providing lathe works and welding works for marine, general, and automobile engineering applications.",
         "slogan": "Precision Engineering. Reliable Workmanship.",
+        "logo": "/images/vedai-logo.jpg",
+        "image": "/images/workshop-intro.jpg",
         "founder": {
           "@type": "Person",
           "name": "S. P. Selvaraj"
@@ -56,7 +73,19 @@
         },
         "telephone": ["+919443410190", "+919865326590"],
         "email": "andrewjuliya190@gmail.com",
-        "areaServed": ["Vedaraniam", "Nagapattinam District", "Tamil Nadu"]
+        "areaServed": ["Vedaraniam", "Nagapattinam District", "Tamil Nadu"],
+        "knowsLanguage": ["en", "ta"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Engineering Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lathe Works" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Welding Works" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marine Engineering" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "General Engineering" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automobile Engineering" } }
+          ]
+        }
       }
     </script>
   </head>
